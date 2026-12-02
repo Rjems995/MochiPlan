@@ -8,11 +8,14 @@ export const textFonts = [
 ] as const;
 export const textFontFamily = (font: string) =>
   `'${font}', ${font === "Caveat" ? "cursive" : font === "Georgia" ? "serif" : "sans-serif"}`;
-export function newTextBox(id: string): TextBox {
+export function newTextBox(
+  id: string,
+  font: TextBox["font"] = "Caveat",
+): TextBox {
   return {
     id,
     text: "a little note ♡",
-    font: "Caveat",
+    font,
     fontSize: 32,
     color: "#98516b",
     bold: false,

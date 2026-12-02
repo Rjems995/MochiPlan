@@ -56,7 +56,7 @@ export function StudioPage() {
       totalHours,
       displayedConflicts,
     },
-    workspace: { design, applyTheme, pref, updateSchedule },
+    workspace: { design, applyTheme, pref, updateSchedule, profileId },
     feedback: { notify },
     navigation: { navigate },
   } = useAppContext();
@@ -84,6 +84,7 @@ export function StudioPage() {
             </button>
             <FitContent minWidth={264} maxWidth={264} align="start">
               <DesignPanel
+                profileId={profileId}
                 schedule={active}
                 onDesign={design}
                 onTheme={applyTheme}

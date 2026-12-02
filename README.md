@@ -6,7 +6,7 @@ MochiPlan is a cute, customizable schedule planner and installable PWA. Design y
 
 ## Features
 
-- **Flexible calendars:** week, day, month and list views; semester dates, holidays, one-off exams and cancelled classes. Edit one occurrence, future dates or an entire series.
+- **Flexible calendars:** week, day, month and list views; semester dates, holidays, one-off exams and cancelled classes. Edit one occurrence, future dates or an entire series. New activities remember the last duration and color, and new text remembers the last font, with choices kept separately for each browser profile.
 - **A design studio:** eight built-in palettes, custom colors, illustrated stickers, decorative text with font and color controls, and adjustable photo backgrounds.
 - **Custom planner sizes:** Desktop, Tablet, Phone, Square, A4 and custom pixel dimensions, with a live preview and orientation swap. Downloads use your saved proportions.
 - **Clean exports:** PNG, JPG and PDF downloads of your designed calendar, with standard A4 PDF pages for A4 presets.

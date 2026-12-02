@@ -10,6 +10,7 @@ export function ActivityDialogs() {
   const {
     active,
     p,
+    workspace: { profileId },
     studio: {
       calendarOpen,
       setCalendarOpen,
@@ -47,6 +48,7 @@ export function ActivityDialogs() {
       )}
       {editor && (
         <EntryForm
+          profileId={profileId}
           schedule={active}
           entry={editor.entry}
           initialDay={editor.day}

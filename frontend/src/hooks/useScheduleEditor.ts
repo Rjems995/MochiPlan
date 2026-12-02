@@ -19,6 +19,7 @@ import {
   weekdayForDate,
 } from "../calendar";
 import { HOUR_HEIGHT } from "../components/ScheduleCanvas";
+import { rememberRecentChoices } from "../services/recentChoices";
 import {
   moveEntry,
   uid,
@@ -390,6 +391,14 @@ export function useScheduleEditor(
           : "A little plan added to your week.",
       );
     }
+    if (entries[0])
+      rememberRecentChoices(
+        {
+          activityDuration: entries[0].end - entries[0].start,
+          activityColor: entries[0].color,
+        },
+        workspace.profileId,
+      );
   }
   function duplicateEntry(e: Entry) {
     updateSchedule((s) => ({

@@ -12,33 +12,42 @@ import type { Design, TextBox } from "../model";
 import { uid } from "../model";
 import { newTextBox, textFontFamily, textFonts } from "../textDecorations";
 import { TextColorPicker } from "./TextColorPicker";
+import {
+  readRecentChoices,
+  rememberRecentChoices,
+} from "../services/recentChoices";
 
 export function TextDesignPanel({
   design,
   selectedId,
   onDesign,
   onSelect,
+  profileId,
 }: {
   design: Design;
   selectedId: string | null;
   onDesign: (patch: Partial<Design>) => void;
   onSelect: (id: string | null) => void;
+  profileId: string | null;
 }) {
   const boxes = design.textBoxes || [],
     selected = boxes.find((box) => box.id === selectedId);
-  const update = (patch: Partial<TextBox>) =>
+  const update = (patch: Partial<TextBox>) => {
     onDesign({
       textBoxes: boxes.map((box) =>
         box.id === selectedId ? { ...box, ...patch } : box,
       ),
     });
+    if (selected && patch.font)
+      rememberRecentChoices({ textFont: patch.font }, profileId);
+  };
   return (
     <div className="panel-content text-design-panel">
       <button
         className="button secondary full-width"
         disabled={boxes.length >= 100}
         onClick={() => {
-          const box = newTextBox(uid());
+          const box = newTextBox(uid(), readRecentChoices(profileId).textFont);
           onDesign({ textBoxes: [...boxes, box] });
           onSelect(box.id);
         }}

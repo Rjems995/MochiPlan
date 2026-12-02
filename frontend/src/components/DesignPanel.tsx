@@ -39,6 +39,7 @@ type Props = {
   onPreferences: (patch: Partial<Preferences>) => void;
   notify: (text: string) => void;
   previewAspect: number;
+  profileId: string | null;
 };
 export function DesignPanel({
   schedule,
@@ -53,6 +54,7 @@ export function DesignPanel({
   onPreferences,
   notify,
   previewAspect,
+  profileId,
 }: Props) {
   const [customOpen, setCustomOpen] = useState(false);
   const [customName, setCustomName] = useState("My little palette");
@@ -304,6 +306,7 @@ export function DesignPanel({
       )}
       {tab === "text" && (
         <TextDesignPanel
+          profileId={profileId}
           design={d}
           selectedId={selectedTextBox}
           onDesign={onDesign}

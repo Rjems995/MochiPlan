@@ -35,6 +35,10 @@ import {
   type EditSelection,
 } from "../series";
 import { EditScopeControl } from "./EditScopeControl";
+import {
+  readRecentChoices,
+  recentActivityEnd,
+} from "../services/recentChoices";
 export function EntryForm({
   schedule,
   entry,
@@ -48,6 +52,7 @@ export function EntryForm({
   weekStart = "monday",
   onToggleCancellation,
   initialOnce = false,
+  profileId = null,
 }: {
   schedule: Schedule;
   entry: Entry | null;
@@ -65,14 +70,20 @@ export function EntryForm({
   weekStart?: "monday" | "sunday";
   onToggleCancellation?: (id: string, date: string) => void;
   initialOnce?: boolean;
+  profileId?: string | null;
 }) {
+  const [recent] = useState(() => readRecentChoices(profileId));
+  const suggestedDuration = useRef(recent.activityDuration);
+  const suggestEnd = useRef(!entry);
   const [title, setTitle] = useState(entry?.title || "");
   const titleInput = useRef<HTMLInputElement>(null);
   const [addedCount, setAddedCount] = useState(0);
   const [days, setDays] = useState([entry?.day ?? initialDay]);
   const [start, setStart] = useState(timeValue(entry?.start ?? initialStart));
   const [end, setEnd] = useState(
-    timeValue(entry?.end ?? Math.min(1440 - 1, initialStart + 60)),
+    timeValue(
+      entry?.end ?? recentActivityEnd(initialStart, recent.activityDuration),
+    ),
   );
   const [location, setLocation] = useState(entry?.location || "");
   const [instructor, setInstructor] = useState(entry?.instructor || "");
@@ -82,7 +93,7 @@ export function EntryForm({
   const detailCount = [location, instructor, notes].filter((value) =>
     value.trim(),
   ).length;
-  const [color, setColor] = useState(entry?.color || themes[0].palette[0]);
+  const [color, setColor] = useState(entry?.color || recent.activityColor);
   const [error, setError] = useState("");
   const occurrenceDate =
     initialDate ||
@@ -223,6 +234,8 @@ export function EntryForm({
             addAnother,
           );
           if (addAnother) {
+            suggestedDuration.current = parseTime(end) - parseTime(start);
+            suggestEnd.current = true;
             setAddedCount((count) => count + 1);
             setTitle("");
             setLocation("");
@@ -328,7 +341,24 @@ export function EntryForm({
               required
               step="900"
               value={start}
-              onChange={(ev) => setStart(ev.target.value)}
+              onChange={(ev) => {
+                const value = ev.target.value;
+                setStart(value);
+                if (
+                  !entry &&
+                  suggestEnd.current &&
+                  value &&
+                  Number.isFinite(parseTime(value))
+                )
+                  setEnd(
+                    timeValue(
+                      recentActivityEnd(
+                        parseTime(value),
+                        suggestedDuration.current,
+                      ),
+                    ),
+                  );
+              }}
             />
           </label>
           <label className="field-label">
@@ -338,7 +368,10 @@ export function EntryForm({
               required
               step="900"
               value={end}
-              onChange={(ev) => setEnd(ev.target.value)}
+              onChange={(ev) => {
+                suggestEnd.current = false;
+                setEnd(ev.target.value);
+              }}
             />
           </label>
         </div>

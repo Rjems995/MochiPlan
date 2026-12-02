@@ -28,6 +28,7 @@ PWA installation and service workers require HTTPS or localhost. Offline functio
 
 - Multiple planners with eight schedule types, renaming, duplication, deletion confirmation, and undo/redo.
 - Timed activities with multiple days, location, instructor, notes, custom colors, duplication, and deletion confirmation.
+- New activities reuse the duration and color from the last saved activity form. The suggested end follows a new start until you edit the end yourself. New text layers reuse the last font selected in **Pretty fonts**. These choices persist offline and across reloads in this browser, separately for the device-only workspace and each account. Cancelled drafts do not change activity defaults, and existing activities/text retain their own settings. A late calendar slot shortens the suggested duration to fit before the last quarter-hour of the day. Recent choices are device settings rather than synced planner or backup data.
 - Activity forms start with the name, day or date, and times. **More details** expands the optional location, instructor and notes, with a count when details are present. Closing the section keeps entered values; saving with it closed preserves existing details. Recurring edit scope and color controls remain available below the main fields.
 - **Save and add another** adds a new activity without closing the form. It clears the name and optional details, keeps the selected days/date, times, recurrence and color, and focuses the name for the next class. Each save has its own Undo step. **Done** closes an empty follow-up form; cancelling a draft keeps activities already added. **Add activity** still saves and closes, including when submitting with Enter from a field. This batch action is available only when creating activities.
 - Semester start/end dates, one-off exams and events, holiday ranges, and cancellation/restoration of individual occurrences.
@@ -127,6 +128,7 @@ The production dependency audit has no known advisories at the time of verificat
 - `src/components/AccountManagementDialog.tsx`: signed-in devices, password changes and confirmed account deletion.
 - `src/services/workspaceSync.ts`, `syncMerge.ts`, `syncReview.ts` and `accountApi.ts`: offline synchronization, structured three-way comparisons, validated per-item conflict decisions and authenticated API calls. `SyncConflictDialog.tsx`, `SyncConflictComparison.tsx` and `syncReviewDisplay.ts` render readable comparisons and individual choices.
 - `src/services/deviceScope.ts`: profile-specific storage names and browser backup/reminder keys.
+- `src/services/recentChoices.ts`: profile-specific recent activity duration/color and text-font choices, with validation and late-slot duration bounds.
 - `src/hooks/useScheduleEditor.ts`: calendar navigation, activities, cancellations, drag/resize, and canvas measurements.
 - `src/hooks/usePlannerManager.ts`, `useTaskManager.ts`, and `useTemplateBrowser.ts`: feature state and actions.
 - `src/taskRules.ts`, `src/components/TaskOptionsFields.tsx` and `TaskCard.tsx`: task validation, repeat dates, completion, subtasks, timed deadlines and task controls.
